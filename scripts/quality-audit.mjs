@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -39,6 +40,8 @@ const requiredFiles = [
   'index.html',
   'TechNovarum.html',
   '.nojekyll',
+  'package.json',
+  '.githooks/pre-commit',
   'README.md',
   'assets/css/styles.css',
   'assets/js/theme.js',
@@ -47,6 +50,7 @@ const requiredFiles = [
   'assets/img/favicon.svg',
   'docs/proceso-calidad.md',
   'docs/arquitectura-y-mantenimiento.md',
+  'docs/evaluacion-proceso-desarrollo.md',
   'docs/instrumentos/checklist-calidad-web.md',
   'docs/instrumentos/matriz-casos-prueba.md',
   'docs/instrumentos/rubrica-iso-25010.md',
@@ -55,6 +59,17 @@ const requiredFiles = [
 for (const relPath of requiredFiles) {
   const fullPath = path.join(ROOT, relPath);
   check(fs.existsSync(fullPath), `Archivo requerido: ${relPath}`);
+}
+
+// 1b. Guardia técnica contra exclusiones accidentales en .gitignore
+if (fs.existsSync(path.join(ROOT, '.git'))) {
+  try {
+    const ignored = execFileSync('git', ['check-ignore', ...requiredFiles], { encoding: 'utf8' }).trim();
+    check(false, 'Ningún archivo requerido está ignorado por .gitignore', ignored.split(/\r?\n/).join(', '));
+  } catch (err) {
+    // Código 1 de `git check-ignore` significa que ningún archivo fue ignorado
+    check(err.status === 1, 'Ningún archivo requerido está ignorado por .gitignore');
+  }
 }
 
 // 2. Verificaciones sobre index.html
@@ -91,6 +106,22 @@ for (const ref of localRefs) {
   const target = path.join(ROOT, ref);
   check(fs.existsSync(target), `Recurso local referenciado existe: ${ref}`);
 }
+
+// Anclas internas válidas (#id)
+const ids = new Set([...html.matchAll(/\bid="([^"]+)"/gi)].map((m) => m[1]));
+const anchorRefs = [...new Set([...html.matchAll(/\bhref="#([^"]+)"/gi)].map((m) => m[1]))];
+for (const anchor of anchorRefs) {
+  check(ids.has(anchor), `Ancla interna apunta a id existente: #${anchor}`);
+}
+
+// Compatibilidad de redirección en TechNovarum.html
+const legacyHtml = fs.readFileSync(path.join(ROOT, 'TechNovarum.html'), 'utf8');
+check(
+  /^<!DOCTYPE html>/i.test(legacyHtml.trim()) &&
+    /<html\s+lang="es">/i.test(legacyHtml) &&
+    /http-equiv="refresh"[^>]+url=index\.html/i.test(legacyHtml),
+  'Redirección compatible válida en TechNovarum.html'
+);
 
 // Seguridad en target="_blank"
 const blankLinks = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)].map((m) => m[0]);
@@ -133,6 +164,12 @@ const docCalidad = fs.readFileSync(path.join(ROOT, 'docs/proceso-calidad.md'), '
 check(
   /PORTADA/i.test(docCalidad) && /##\s*1\.\s*Introducción/i.test(docCalidad) && /##\s*6\.\s*Conclusiones/i.test(docCalidad),
   'Documento formal incluye portada, introducción y conclusiones'
+);
+
+const docEval = fs.readFileSync(path.join(ROOT, 'docs/evaluacion-proceso-desarrollo.md'), 'utf8');
+check(
+  /PORTADA/i.test(docEval) && /##\s*1\.\s*Introducción/i.test(docEval) && /##\s*7\.\s*Conclusiones/i.test(docEval),
+  'Evaluación del proceso incluye portada, introducción y conclusiones'
 );
 
 const instruments = [

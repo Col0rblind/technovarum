@@ -27,12 +27,26 @@ Al modificar colores en `assets/css/styles.css`, respeta los umbrales de WCAG 2.
 3. **Actualizar datos de contacto:** Cambia el número en los enlaces `https://wa.me/...` (con código de país `52`) y en el bloque `<dl>` de `#contacto`. Mantén siempre `target="_blank" rel="noopener noreferrer"`.
 4. **Reemplazar logotipos:** Sustituye `assets/img/logo-light.webp` y `assets/img/logo-dark.webp` manteniendo formato WebP optimizado y actualiza `width` / `height` en `index.html` si cambian las proporciones.
 
-## 4. Lista de Verificación Previa al `git push`
+## 4. Procedimiento Operativo Estándar (Pre-Commit y Pre-Push)
 
-Antes de publicar cambios hacia GitHub Pages:
+Para evitar que errores de configuración (como archivos ignorados por `.gitignore`) o defectos de calidad lleguen al repositorio remoto, sigue esta secuencia operativa obligatoria:
 
-```powershell
-node scripts/quality-audit.mjs
-```
+1. **Activar el hook local una sola vez** tras clonar el repositorio:
 
-Asegúrate de que el comando termine con código de salida `0` y sin mensajes `[FAIL]`.
+   ```powershell
+   npm run hooks:install
+   ```
+
+2. **Ejecutar la auditoría local** (verifica estructura, `.gitignore`, HTML, enlaces internos, contraste WCAG y documentación):
+
+   ```powershell
+   npm run audit
+   ```
+
+3. **Revisar qué archivos serán incluidos en el commit** antes de subir a GitHub:
+
+   ```powershell
+   git status -u
+   ```
+
+4. **Confirmar despliegue** en GitHub Actions y verificar que `https://col0rblind.github.io/technovarum/` responda correctamente tras el `push`.

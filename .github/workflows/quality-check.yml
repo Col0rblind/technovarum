@@ -19,4 +19,4 @@ jobs:
           node-version: '22'
 
       - name: Ejecutar auditoría de calidad
-        run: node scripts/quality-audit.mjs
+        run: npm run audit

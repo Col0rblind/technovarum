@@ -1,0 +1,10 @@
+{
+  "name": "technovarum-page",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Página de presentación de TechNovarum publicada en GitHub Pages con auditoría de calidad automatizada.",
+  "scripts": {
+    "audit": "node scripts/quality-audit.mjs",
+    "hooks:install": "git config core.hooksPath .githooks"
+  }
+}

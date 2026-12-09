@@ -19,11 +19,15 @@ Sitio web estático de presentación para **TechNovarum** (servicios de cómputo
 │       └── logo-dark.webp                # Logotipo para tema oscuro
 ├── docs/
 │   ├── proceso-calidad.md                # Análisis formativo, marcos de trabajo y registro PSP
-│   ├── arquitectura-y-mantenimiento.md   # Guía técnica para reducir la curva de aprendizaje
+│   ├── arquitectura-y-mantenimiento.md   # Guía técnica y procedimiento operativo estándar
+│   ├── evaluacion-proceso-desarrollo.md  # Evaluación del proceso, nueva secuencia y ajustes aplicados
 │   └── instrumentos/
 │       ├── checklist-calidad-web.md      # Lista de verificación de calidad web
 │       ├── matriz-casos-prueba.md        # Matriz de casos de prueba funcionales y de accesibilidad
 │       └── rubrica-iso-25010.md          # Rúbrica de evaluación basada en ISO/IEC 25010
+├── .githooks/
+│   └── pre-commit                        # Control operativo automático previo al commit
+├── package.json                          # Comandos estándar (npm run audit, npm run hooks:install)
 └── scripts/
     └── quality-audit.mjs                 # Herramienta TIC de auditoría automatizada (Node.js)
 ```
@@ -31,6 +35,7 @@ Sitio web estático de presentación para **TechNovarum** (servicios de cómputo
 ## Documentación Técnica e Instrumentos de Calidad
 
 - [Documento Técnico de Calidad de Software (Portada, PSP, Instrumentos y Conclusiones)](docs/proceso-calidad.md)
+- [Evaluación y Ajuste del Proceso de Desarrollo de Software](docs/evaluacion-proceso-desarrollo.md)
 - [Guía de Arquitectura y Mantenimiento](docs/arquitectura-y-mantenimiento.md)
 - [Instrumento 1: Lista de Verificación de Calidad Web (Diligenciada)](docs/instrumentos/checklist-calidad-web.md)
 - [Instrumento 2: Matriz de Casos de Prueba (Diligenciada)](docs/instrumentos/matriz-casos-prueba.md)
@@ -40,10 +45,16 @@ Sitio web estático de presentación para **TechNovarum** (servicios de cómputo
 
 Requiere **Node.js** (versión 18 o superior; no requiere dependencias externas de npm).
 
-1. **Ejecutar auditoría automática de calidad:**
+1. **Activar control operativo previo al commit (una sola vez):**
 
    ```powershell
-   node scripts/quality-audit.mjs
+   npm run hooks:install
+   ```
+
+2. **Ejecutar auditoría automática de calidad:**
+
+   ```powershell
+   npm run audit
    ```
 
 2. **Previsualizar el sitio localmente** (por ejemplo, con `npx serve` o servidor estático de Node):
