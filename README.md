@@ -30,11 +30,11 @@ Sitio web estático de presentación para **TechNovarum** (servicios de cómputo
 
 ## Documentación Técnica e Instrumentos de Calidad
 
-- [Proceso de Calidad de Software y Registro PSP](docs/proceso-calidad.md)
+- [Documento Técnico de Calidad de Software (Portada, PSP, Instrumentos y Conclusiones)](docs/proceso-calidad.md)
 - [Guía de Arquitectura y Mantenimiento](docs/arquitectura-y-mantenimiento.md)
-- [Lista de Verificación de Calidad Web](docs/instrumentos/checklist-calidad-web.md)
-- [Matriz de Casos de Prueba](docs/instrumentos/matriz-casos-prueba.md)
-- [Rúbrica de Evaluación ISO/IEC 25010](docs/instrumentos/rubrica-iso-25010.md)
+- [Instrumento 1: Lista de Verificación de Calidad Web (Diligenciada)](docs/instrumentos/checklist-calidad-web.md)
+- [Instrumento 2: Matriz de Casos de Prueba (Diligenciada)](docs/instrumentos/matriz-casos-prueba.md)
+- [Instrumento 3: Rúbrica de Evaluación ISO/IEC 25010 (Diligenciada)](docs/instrumentos/rubrica-iso-25010.md)
 
 ## Verificación y Vista Previa Local
 

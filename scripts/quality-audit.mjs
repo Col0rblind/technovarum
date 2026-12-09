@@ -128,5 +128,25 @@ for (const [label, fg, bg, minRatio] of contrastChecks) {
 const js = fs.readFileSync(path.join(ROOT, 'assets/js/theme.js'), 'utf8');
 check(js.includes("'use strict'") && js.includes('localStorage'), 'Script de tema en modo estricto y manejo de preferencia');
 
+// 5. Verificación estructural de documentación formal e instrumentos diligenciados
+const docCalidad = fs.readFileSync(path.join(ROOT, 'docs/proceso-calidad.md'), 'utf8');
+check(
+  /PORTADA/i.test(docCalidad) && /##\s*1\.\s*Introducción/i.test(docCalidad) && /##\s*6\.\s*Conclusiones/i.test(docCalidad),
+  'Documento formal incluye portada, introducción y conclusiones'
+);
+
+const instruments = [
+  'docs/instrumentos/checklist-calidad-web.md',
+  'docs/instrumentos/matriz-casos-prueba.md',
+  'docs/instrumentos/rubrica-iso-25010.md',
+];
+for (const instPath of instruments) {
+  const inst = fs.readFileSync(path.join(ROOT, instPath), 'utf8');
+  check(
+    /##\s*Datos de Diligenciamiento/i.test(inst) && /2026-12-08/.test(inst),
+    `Instrumento diligenciado con ficha de control: ${instPath}`
+  );
+}
+
 console.log(`\nResumen: ${passes} verificaciones aprobadas, ${failures} fallidas.`);
 process.exit(failures > 0 ? 1 : 0);
